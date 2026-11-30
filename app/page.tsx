@@ -119,7 +119,7 @@ export default function DashboardPage() {
           <p className="mt-1 text-[12.5px] text-fg-muted">
             {offline.length === 0
               ? "Every paired camera is reporting normally."
-              : `${offline.length} camera${offline.length > 1 ? "s" : ""} need attention.`}
+              : `${offline.length} camera${offline.length > 1 ? "s" : ""} ${offline.length > 1 ? "need" : "needs"} attention.`}
           </p>
         </div>
         <div className="flex items-center gap-2">
