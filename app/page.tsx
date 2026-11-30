@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 import {
   Activity,
@@ -32,6 +33,7 @@ const ACTIVITY_ICON = {
 
 export default function DashboardPage() {
   const { cameras, events, activity, settings, openAddCamera } = useStore();
+  const router = useRouter();
 
   const online = cameras.filter((c) => c.status === "online").length;
   const recording = cameras.filter((c) => c.recording).length;
@@ -377,6 +379,7 @@ export default function DashboardPage() {
               key={event.id}
               event={event}
               camera={cameras.find((c) => c.id === event.cameraId)}
+              onClick={() => router.push("/events")}
             />
           ))}
         </div>
